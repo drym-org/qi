@@ -85,6 +85,7 @@ core language's use of #%app, etc.).
     ;; to consider alternatives
 
     (gen e:racket-expr ...)
+    (flow f:closed-floe)
     ;; Ad hoc expansion rule to allow _ to be used in application
     ;; position in a template.
     ;; Without it, (_ v ...) would be treated as an error since
@@ -92,6 +93,10 @@ core language's use of #%app, etc.).
     ;; semantics. The expander would assume it is a syntax error
     ;; from that perspective.
     (~> ((~literal _) arg ...) #'(#%fine-template (_ arg ...)))
+    ;; Implicit closure syntax — any template containing a
+    ;; numbered placeholder is a closure.
+    (~> (a ... (~datum __₀) b ...) #'(clos (a ... __₀ b ...)))
+    (~> (a ... (~datum _₀) b ...) #'(clos (a ... _₀ b ...)))
     _
     ground
     amp
